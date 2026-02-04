@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%), 
+                url('PUT_YOUR_BACKGROUND_IMAGE_URL_HERE') center/cover no-repeat fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+        /* Floating hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Page container */
+        .page {
+            display: none;
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Page 1: Will You Be My Valentine */
+        .question-page {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .question-page h1 {
+            font-size: 3.5em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .question-page .emoji {
+            font-size: 5em;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 20px 60px;
+            font-size: 1.8em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background: white;
+            color: #764ba2;
+            position: relative;
+        }
+
+        .threat-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            text-align: center;
+            z-index: 1000;
+            display: none;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .threat-message img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .threat-message h2 {
+            color: #f5576c;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .threat-message p {
+            color: #555;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .threat-message button {
+            padding: 10px 30px;
+            font-size: 1.2em;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Page 2: Gifts Selection */
+        .gifts-page {
+            text-align: center;
+        }
+
+        .gifts-page h1 {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .gifts-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .gift-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .gift-box.opened {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .gift-box.opened::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2em;
+            color: #4CAF50;
+        }
+
+        .gift-box img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .gift-box h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .gift-box p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .final-button {
+            margin-top: 40px;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Page 3: Quiz */
+        .quiz-page {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .quiz-container h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e0e0e0;
+            transform: translateX(10px);
+        }
+
+        .option.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #45a049;
+        }
+
+        .option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #da190b;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .quiz-nav button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .quiz-nav button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-result.active {
+            display: block;
+        }
+
+        .quiz-result h3 {
+            color: #f5576c;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        /* Page 4: Letter */
+        .letter-page {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .letter-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+        }
+
+        .letter-container h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .letter-content {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 2;
+            font-family: 'Georgia', serif;
+            text-align: left;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #764ba2;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Page 5: Photos */
+        .photos-page {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .photos-page h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 20px 20px 60px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.1em;
+        }
+
+        /* Page 6: Video Reel */
+        .reel-page {
+            max-width: 500px;
+            width: 100%;
+            height: 90vh;
+        }
+
+        .reel-container {
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+
+        .reel-slider {
+            height: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+        }
+
+        .reel-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reel-slide {
+            height: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reel-caption {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .reel-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10em;
+            opacity: 0;
+            pointer-events: none;
+            animation: heartPop 1s ease;
+        }
+
+        @keyframes heartPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .reel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+/* Responsive */
+        @media (max-width: 768px) {
+            .question-page h1 {
+                font-size: 2em;
+            }
+            .gifts-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gift-box {
+                width: 90%;
+            }
+        }
+
+        /* Celebration Page */
+        .celebration-container {
+            text-align: center;
+            animation: fadeIn 1s ease;
+            position: relative;
+        }
+
+        .celebration-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            top: -10px;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Page 1: Will You Be My Valentine? -->
+   <div class="page active" id="page1">
+    <div class="question-page">
+        <img src="https://media.tenor.com/0cNM_9li440AAAAi/dudu-giving-flowers-bubu-flowers.gif">
+        <h1>Will You Be My Valentine?</h1>
+        <div class="button-container">
+            <button class="btn btn-yes" onclick="sayYes()">Yes! 💕</button>
+            <button class="btn btn-no" id="noBtn" onclick="sayNo()">No</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Threat Message Popup -->
+    <div class="threat-message" id="threatMsg">
+        <img id="threatImage" src="https://via.placeholder.com/150/FF69B4/FFFFFF?text=Dudu" alt="Dudu/Bubu">
+        <h2 id="threatTitle">Dudu says...</h2>
+        <p id="threatText">Think again! 😤</p>
+        <button onclick="closeThreat()">Okay okay! 😅</button>
+    </div>
+
+<!-- Celebration Page - After saying YES -->
+<div class="page" id="celebrationPage">
+    <div class="celebration-container">
+        <div class="celebration-content">
+            <img src="https://media1.tenor.com/m/rJ_cf1ekF2YAAAAC/sending-love.gif" alt="Happy Dudu" style="width: 250px; height: 250px; border-radius: 50%; margin-bottom: 30px; object-fit: cover; box-shadow: 0 10px 40px rgba(0,0,0,0.5); animation: bounce 1s infinite;">
+            <h1 style="font-size: 4em; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;">Yay! 🎉</h1>
+            <h2 style="font-size: 2.5em; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 40px;">Thank You, My Love! ❤️</h2>
+            <p style="font-size: 1.5em; color: #ffe6f0; margin-bottom: 40px;">I knew you'd say yes! 😊</p>
+            <button class="btn btn-yes" onclick="goToPage(2)" style="padding: 20px 50px; font-size: 1.5em;">Continue to Your Gifts 🎁</button>
+        </div>
+        <div class="confetti" id="confetti"></div>
+    </div>
+</div>
+
+    <!-- Page 2: Choose Your Gifts -->
+    <div class="page" id="page2">
+        <div class="gifts-page">
+            <h1>Choose Your Gifts! 🎁</h1>
+            <div class="gifts-container">
+                <div class="gift-box" id="gift1" onclick="openGift(1)">
+                    <img src="https://media.tenor.com/P9kCF-ZRvn8AAAAj/dudu-heart-cute.gif" alt="Dudu Quiz">
+                    <h3>Valentine Quiz 📝</h3>
+                    <p>panda this is Test how well you know us!</p>
+                </div>
+                <div class="gift-box" id="gift2" onclick="openGift(2)">
+                    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjBqaDF6cGl2YW51Y2k0azh1NGpvYmcxOWd2ZWc1ZDY2Mzd5OXU3NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/THyN0bLrC9QPAGa5yu/giphy.gif" alt="Bubu Letter">
+                    <h3>Love Letter 💌</h3>
+                    <p>A special message for you</p>
+                </div>
+                <div class="gift-box" id="gift3" onclick="openGift(3)">
+                   <img src="https://i.ibb.co/JWRqGKpG/IMG-20251214-163708.jpg" alt="IMG-20251214-163708" border="0"></a>
+                    <h3>Our Memories 📸</h3>
+                    <p>Beautiful moments together</p>
+                </div>
+            </div>
+            <button class="final-button" id="finalBtn" onclick="goToPage(6)">Take Me to Memories 🎬</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Quiz -->
+    <div class="page" id="page3">
+    <div class="quiz-page">
+        <div class="quiz-container">
+            <h2>Valentine Quiz 💕</h2>
+            
+            <!-- Question 1 -->
+            <div class="question active" id="q1">
+                <h3>1. What was our first date?</h3>
+                <div class="options">
+                    <div class="option" data-correct="false" onclick="checkAnswer(1, this, false)">A movie night</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(1, this, false)">Coffee at that cute cafe</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(1, this, false)">Walk in the park</div>
+                    <div class="option" data-correct="true" onclick="checkAnswer(1, this, true)">Dinner date at Haldiram</div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question" id="q2">
+                <h3>2. What's my favorite thing about you?</h3>
+                <div class="options">
+                    <div class="option" data-correct="false" onclick="checkAnswer(2, this, false)">Your looks</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(2, this, false)">Your smile</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(2, this, false)">Your cooking</div>
+                    <div class="option" data-correct="true" onclick="checkAnswer(2, this, true)">Your eyes</div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question" id="q3">
+                <h3>3. Where we Went on Trip for the first time?</h3>
+                <div class="options">
+                    <div class="option" data-correct="false" onclick="checkAnswer(3, this, false)">Kedarnath</div>
+                    <div class="option" data-correct="true" onclick="checkAnswer(3, this, true)">Shimla</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(3, this, false)">Rishikesh</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(3, this, false)">PVR</div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question" id="q4">
+                <h3>4. Where do I want to take you next?</h3>
+                <div class="options">
+                    <div class="option" data-correct="false" onclick="checkAnswer(4, this, false)">Beach vacation</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(4, this, false)">Mountain trip</div>
+                    <div class="option" data-correct="true" onclick="checkAnswer(4, this, true)">North East Trip</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(4, this, false)">City exploration</div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question" id="q5">
+                <h3>5. What makes our relationship special?</h3>
+                <div class="options">
+                    <div class="option" data-correct="false" onclick="checkAnswer(5, this, false)">We never fight</div>
+                    <div class="option" data-correct="true" onclick="checkAnswer(5, this, true)">We Love Each other alot</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(5, this, false)">We like the same things</div>
+                    <div class="option" data-correct="false" onclick="checkAnswer(5, this, false)">We're perfect together</div>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <h3>You scored: <span id="score">0</span>/5! 🎉</h3>
+                <p id="resultMsg">You know us so well! ❤️</p>
+            </div>
+
+            <div class="quiz-nav">
+                <button onclick="prevQuestion()" id="prevBtn" disabled>Previous</button>
+                <button onclick="nextQuestion()" id="nextBtn">Next</button>
+                <button onclick="finishQuiz()" id="finishBtn" style="display: none;">Finish</button>
+                <button onclick="closeQuiz()" id="closeBtn" style="display: none;">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Page 4: Love Letter -->
+   <!-- Page 4: Love Letter -->
+<div class="page" id="page4">
+    <div class="letter-page">
+        <div class="letter-container">
+            <h2>To My Dearest Panda</h2>
+            <div class="letter-content">
+                <p>My Dearest Panda,</p>
+                <p>
+                    Every day with you feels like the best day of my life. When I see your 
+                    smile, everything else just fades away. You make even the simplest moments 
+                    feel magical.
+                </p>
+                <p>
+                    I still remember the first time we talked, and I knew right then that you 
+                    were special. The way you laugh, the way you care about everything, the way 
+                    you make me feel like I'm the luckiest person in the world – it's all so 
+                    beautiful.
+                </p>
+                <p>
+                    You're not just my girlfriend, Vanya. You're my best friend, my favorite 
+                    person, and the reason I smile every single day. When I'm with you, I feel 
+                    like I'm home.
+                </p>
+                <p>
+                    Thank you for being you. Thank you for choosing me. Thank you for all the 
+                    little things you do that make my heart so full.
+                </p>
+                <p>
+                    I promise to always make you laugh, to support you in everything, to be 
+                    there when you need me, and to love you more and more each day.
+                </p>
+                <div class="signature">
+                    Forever yours,<br>
+                    Veer ❤️
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeLetter()">Close 💕</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Page 5: Polaroid Photos -->
+    <div class="page" id="page5">
+        <div class="photos-page">
+            <h2>Our Beautiful Moments 📸</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid">
+                   <img src="https://i.ibb.co/CK55yw06/Picsart-25-12-31-22-19-53-956.jpg" alt="Picsart 25 12 31 22 19 53 956" border="0">
+                    <div class="polaroid-caption">Our first Party</div>
+                </div>
+                <div class="polaroid">
+                    <img src="https://i.ibb.co/KcNwfKQM/IMG-20250607-174353.jpg" alt="IMG 20250607 174353" border="0">
+                    <div class="polaroid-caption">That perfect date day</div>
+                </div>
+                <div class="polaroid">
+                   <img src="https://i.ibb.co/Zz4LtXjz/IMG-20250524-185807.jpg" alt="IMG 20250524 185807" border="0">
+                    <div class="polaroid-caption">Our First Trip</div>
+                </div>
+                <div class="polaroid">
+                   <img src="https://i.ibb.co/2znp8Xd/Screenshot-20251118-034221.jpg" alt="Screenshot 20251118 034221" border="0">
+                    <div class="polaroid-caption">Our best Look, Love and laughter</div>
+                </div>
+                <div class="polaroid">
+                  <img src="https://i.ibb.co/mF1xR9BL/20250101-175829.jpg" alt="20250101 175829" border="0">
+                    <div class="polaroid-caption">Together forever</div>
+                </div>
+                <div class="polaroid">
+                    <img src="https://i.ibb.co/h1BYVgSc/IMG-20250214-191728.jpg" alt="IMG 20250214 191728" border="0">
+                    <div class="polaroid-caption">You and me ❤️</div>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closePhotos()">Close 💕</button>
+        </div>
+    </div>
+
+    <!-- Page 6: Video Reel -->
+    <div class="page" id="page6">
+        <div class="reel-page">
+            <div class="reel-container" onclick="addHeart(event)">
+                <div class="reel-slider" id="reelSlider">
+                    <div class="reel-slide">
+                       <img src="https://i.ibb.co/JZQBGkw/IMG-20251125-WA0014.jpg" alt="IMG 20251125 WA0014" border="0">
+                        <div class="reel-caption">Some great Memories and our fav place... 💕</div>
+                    </div>
+                    <div class="reel-slide">
+                        <img src="https://i.ibb.co/YFrStncB/IMG-20250926-221433.jpg" alt="IMG 20250926 221433" border="0">
+                        <div class="reel-caption">Our first dandiya date 🥰</div>
+                    </div>
+                    <div class="reel-slide">
+                        <img src="https://i.ibb.co/4g7y1Zg2/IMG-20250412-213003.jpg" alt="IMG 20250412 213003" border="0">
+                        <div class="reel-caption">Adventures party together 🌍</div>
+                    </div>
+                    <div class="reel-slide">
+                       <img src="https://i.ibb.co/PZzktHqT/IMG-20250608-183805.jpg" alt="IMG 20250608 183805" border="0">
+                        <div class="reel-caption">Metro Selfie... 📸</div>
+                    </div>
+                    <div class="reel-slide">
+                       <img src="https://i.ibb.co/Hs7XbYV/IMG-20251214-161931.jpg" alt="IMG 20251214 161931" border="0">
+                        <div class="reel-caption">Love and laughter 😄</div>
+                    </div>
+                    <div class="reel-slide">
+                  <img src="https://i.ibb.co/rKxtBKf5/Picsart-25-12-31-23-02-59-220.jpg" alt="Picsart 25 12 31 23 02 59 220" border="0">
+                        <div class="reel-caption">Forever and always habibi 💑</div>
+                    </div>
+                    <div class="reel-slide">
+                          <img src="https://i.ibb.co/7dbTgsBP/photo-2026-02-04-15-09-41.jpg" alt="photo 2026 02 04 15 09 41" border="0">
+                        <div class="reel-caption">Happy Valentine's Day! 🎉❤️</div>
+                    </div>
+                </div>
+                <div class="reel-controls">Swipe up for more ↑</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 15000);
+        }
+        setInterval(createHeart, 500);
+        for (let i = 0; i < 10; i++) setTimeout(createHeart, i * 500);
+
+        // Page 1: No button behavior with DIFFERENT IMAGES
+        let noClickCount = 0;
+        const threats = [
+            { 
+                title: "Dudu says...", 
+                text: "You better say yes! 😤",
+                image: "https://media.tenor.com/mX64AbW856EAAAAj/dudu-dudu-angry.gif"  // 👈 CHANGE THIS
+            },
+            { 
+                title: "dudu warns you panda...", 
+                text: "Don't make me come there! 😾",
+                image: "https://media1.tenor.com/m/Rvqhj0q2_BkAAAAC/dudu-bubu-hit.gif"  // 👈 CHANGE THIS
+            },
+            { 
+                title: "i am serious Shipra!", 
+                text: "Chalo Last chance... 🔥",
+                image: "https://media.tenor.com/QsxLTUEXxrMAAAAi/dudu-angry-angry.gif"  // 👈 CHANGE THIS
+            },
+            { 
+                title: "Mujhe Gussa aara h ab!", 
+                text: "Mein mar dunga Moti! 😡",
+                image: "https://media.tenor.com/QJWzA-RafcQAAAAi/yier-cook.gif"  // 👈 CHANGE THIS
+            },
+            { 
+                title: "Khana Milega Panda!", 
+                text: "SAY YES NOW! 💢",
+                image: "https://media.tenor.com/OzuZOSAutH4AAAAi/bubu-dudu-sseeyall.gif"  // 👈 CHANGE THIS
+            }
+        ];
+
+        function sayNo() {
+            const noBtn = document.getElementById('noBtn');
+            const threat = threats[Math.min(noClickCount, threats.length - 1)];
+            
+            document.getElementById('threatTitle').textContent = threat.title;
+            document.getElementById('threatText').textContent = threat.text;
+            document.getElementById('threatImage').src = threat.image;  // 👈 THIS CHANGES THE IMAGE!
+            document.getElementById('threatMsg').style.display = 'block';
+            
+            // Make button smaller and move it
+            noBtn.style.transform = `scale(${1 - (noClickCount * 0.1)})`;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = Math.random() * 80 + '%';
+            noBtn.style.top = Math.random() * 80 + '%';
+            
+            noClickCount++;
+            
+            if (noClickCount >= 5) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function closeThreat() {
+            document.getElementById('threatMsg').style.display = 'none';
+        }
+
+       function sayYes() {
+    goToPage('celebrationPage');
+    createConfetti();
+}
+
+// Add confetti animation
+function createConfetti() {
+    const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+    const confettiContainer = document.getElementById('confetti');
+    
+    for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-piece';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confettiContainer.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+    }
+}
+
+        // Page navigation
+       function goToPage(pageNum) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const pageId = typeof pageNum === 'number' ? 'page' + pageNum : pageNum;
+    document.getElementById(pageId).classList.add('active');
+}
+
+        // Page 2: Gifts
+        let openedGifts = 0;
+
+        function openGift(giftNum) {
+            const gift = document.getElementById('gift' + giftNum);
+            if (gift.classList.contains('opened')) return;
+            
+            gift.classList.add('opened');
+            openedGifts++;
+            
+            goToPage(giftNum + 2);
+            
+            if (openedGifts === 3) {
+                document.getElementById('finalBtn').style.display = 'block';
+            }
+        }
+
+        // Page 3: Quiz
+        let currentQuestion = 1;
+        let score = 0;
+        const totalQuestions = 5;
+
+        function checkAnswer(questionNum, element, isCorrect) {
+    const question = document.getElementById('q' + questionNum);
+    const options = question.querySelectorAll('.option');
+    
+    // Disable all options after click
+    options.forEach(opt => {
+        opt.style.pointerEvents = 'none';
+    });
+    
+    // Show correct answer in green
+    options.forEach(opt => {
+        if (opt.getAttribute('data-correct') === 'true') {
+            opt.classList.add('correct');
+        }
+    });
+    
+    // Show clicked answer (if wrong, show in red)
+    if (!isCorrect) {
+        element.classList.add('wrong');
+    }
+    
+    if (isCorrect) score++;
+    
+    setTimeout(() => {
+        if (currentQuestion < totalQuestions) {
+            nextQuestion();
+        } else {
+            showResults();
+        }
+    }, 1500);
+}
+
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                document.getElementById('q' + currentQuestion).classList.remove('active');
+                currentQuestion++;
+                document.getElementById('q' + currentQuestion).classList.add('active');
+                updateNavButtons();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                document.getElementById('q' + currentQuestion).classList.remove('active');
+                currentQuestion--;
+                document.getElementById('q' + currentQuestion).classList.add('active');
+                updateNavButtons();
+            }
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 1;
+            document.getElementById('nextBtn').style.display = currentQuestion === totalQuestions ? 'none' : 'inline-block';
+            document.getElementById('finishBtn').style.display = currentQuestion === totalQuestions ? 'inline-block' : 'none';
+        }
+
+        function showResults() {
+            document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+            document.getElementById('quizResult').classList.add('active');
+            document.getElementById('score').textContent = score;
+            
+            const msgs = [
+                "We'll work on that! 😅",
+                "Not bad! Keep learning about us! 💕",
+                "Good job! You know us well! 🥰",
+                "Excellent! You're amazing! 🌟",
+                "Perfect! You know everything! 💯❤️"
+            ];
+            document.getElementById('resultMsg').textContent = msgs[score];
+            
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('finishBtn').style.display = 'none';
+            document.getElementById('closeBtn').style.display = 'inline-block';
+        }
+
+        function finishQuiz() {
+            showResults();
+        }
+
+        function closeQuiz() {
+            goToPage(2);
+            // Reset quiz
+            currentQuestion = 1;
+            score = 0;
+            document.querySelectorAll('.question').forEach((q, i) => {
+                if (i === 0) q.classList.add('active');
+                else q.classList.remove('active');
+                q.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                    opt.style.pointerEvents = 'auto';
+                });
+            });
+            document.getElementById('quizResult').classList.remove('active');
+            updateNavButtons();
+            document.getElementById('closeBtn').style.display = 'none';
+        }
+
+        // Page 4: Letter
+        function closeLetter() {
+            goToPage(2);
+        }
+
+        // Page 5: Photos
+        function closePhotos() {
+            goToPage(2);
+        }
+
+        // Page 6: Reel hearts
+        function addHeart(event) {
+            const heart = document.createElement('div');
+            heart.className = 'reel-heart';
+            heart.innerHTML = '❤️';
+            event.currentTarget.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+    </script>
+</body>
+</html>
